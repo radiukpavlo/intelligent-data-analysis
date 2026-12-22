@@ -7975,7 +7975,7 @@ $$SE(w_0, w_1) = \frac{1}{2}\sum_{i=1}^\ell(y_i - (w_0 + w_1x_{i}))^2 \rightarro
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>На рисунку зображено лінії рівня деякої функції, і ми шукаємо її глобальний мінімум. Червона крива показує зміну ваг (на цьому рисунку $\theta_0$ і $\theta_1$ відповідають $w_0$ і $w_1$ з нашого прикладу). Згідно з властивостями градієнта, напрямок зміни в кожній точці ортогональний до ліній рівня. У стохастичному градієнтному спуску ваги змінюються менш передбачувано, і навіть може здатися, що деякі кроки хибні – вони відводять убік від мінімуму, але обидві процедури збігаються до одного й того самого розв'язку.</p>
+<p>На рисунку зображено лінії рівня деякої функції, і ми шукаємо її глобальний мінімум. Червона крива показує зміну ваг (на цьому рисунку $\theta_0$ і $\theta_1$ відповідають $w_0$ і $w_1$ з нашого прикладу). Згідно з властивостями градієнта, напрямок зміни в кожній точці ортогональний до ліній рівня. У стохастичному градієнтному спуску ваги змінюються менш передбачувано, і навіть може здатися, що деякі кроки хибні – вони відводять убік від мінімуму, але обидві процедури наближаються до одного й того самого розв'язку.</p>
 </div>
 </div>
 </div>
@@ -9028,7 +9028,7 @@ weighted avg       0.89      0.90      0.88      6899
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.3.-%D0%A5%D0%B5%D1%88%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D0%BE%D0%B7%D0%BD%D0%B0%D0%BA-(Hashing-trick)">2.3. Хешування ознак (Hashing trick)<a class="anchor-link" href="#2.3.-%D0%A5%D0%B5%D1%88%D1%83%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F-%D0%BE%D0%B7%D0%BD%D0%B0%D0%BA-(Hashing-trick)">¶</a></h2><p>Реальні дані можуть бути ще мінливішими: ми не можемо гарантувати, що не з'являться нові значення категоріальних ознак. Це ускладнює застосування навченої моделі до нових даних. Крім того, <code>LabelEncoder</code> передбачає попередній аналіз усього набору даних і зберігання побудованих відображень у пам'яті, що ускладнює роботу з великими обсягами даних.</p>
 <p>Існує простий підхід до векторизації категоріальних даних, що ґрунтується на хешуванні й, як не дивно, називається прийомом хешування ознак (hashing trick).</p>
-<p>Хеш-функції допомагають знаходити унікальні коди для різних значень ознак, наприклад:</p>
+<p>Хеш-функція перетворює кожне значення ознаки на числовий код. Унікальність кодів не гарантовано: різні значення можуть отримати однаковий код (колізія). Наприклад:</p>
 </div>
 </div>
 </div>
@@ -9781,7 +9781,7 @@ Thanks,
 <li>швидкість навчання (learning rate; -l, за замовчуванням 0,5) – швидкість зміни ваг на кожному кроці</li>
 <li>зменшення швидкості навчання (learning rate decay; --power_t, за замовчуванням 0,5) – практикою доведено, що якщо швидкість навчання зменшується з кожним наступним кроком стохастичного градієнтного спуску, ми краще наближаємося до мінімуму функції втрат</li>
 <li>функція втрат (--loss_function) – від неї залежить увесь алгоритм навчання. <a href="https://github.com/JohnLangford/vowpal_wabbit/wiki/Loss-functions">Документація</a> щодо функцій втрат</li>
-<li>регуляризація (-l1) – зауважте, що VW обчислює регуляризацію для кожного об'єкта, тому значення регуляризації зазвичай задають малими, близько $10^{-20}.$</li>
+<li>регуляризація (--l1) – зауважте, що VW обчислює регуляризацію для кожного об'єкта, тому значення регуляризації зазвичай задають малими, близько $10^{-20}.$</li>
 </ul>
 <p>Крім того, можна спробувати автоматичний підбір параметрів Vowpal Wabbit за допомогою <a href="https://github.com/hyperopt/hyperopt">Hyperopt</a>.</p>
 </div>
@@ -9984,7 +9984,7 @@ talk.religion.misc 5
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># reviews_test = load_files(os.path.join(path_to_movies, 'test'))</span>
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PATH_TO_ALL_DATA</span><span class="p">,</span> <span class="s1">'reviews_test.pkl'</span><span class="p">),</span> <span class="s1">'rb'</span><span class="p">)</span> <span class="k">as</span> <span class="n">reviews_test_pkl</span><span class="p">:</span>
     <span class="n">reviews_test</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">reviews_test_pkl</span><span class="p">)</span>
-<span class="n">text_test</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">reviews_test</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">reviews_train</span><span class="o">.</span><span class="n">target</span>
+<span class="n">text_test</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">reviews_test</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">reviews_test</span><span class="o">.</span><span class="n">target</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Кількість документів у тестових даних: </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">text_test</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">y_test</span><span class="p">))</span>
 </pre></div>
@@ -10118,7 +10118,7 @@ talk.religion.misc 5
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">to_vw_format</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">text_train</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">y_train</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">to_vw_format</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">text_train</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">y_train</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -10130,7 +10130,7 @@ talk.religion.misc 5
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>'1 |text words can describe how bad this movie can explain writing only you have too see for yourself get grip how horrible movie really can not that recommend you that there are many clich xc3 xa9s mistakes and all other negative things you can imagine here that will just make you cry start with the technical first there are lot mistakes regarding the airplane won list them here but just mention the coloring the plane they didn even manage show airliner the colors fictional airline but instead used 747 painted the original boeing livery very bad the plot stupid and has been done many times before only much much better there are many ridiculous moments here that lost count really early also was the bad guys side all the time the movie because the good guys were stupid executive decision should without doubt you choice over this one even the turbulence movies are better fact every other movie the world better than this one\n'</pre>
+<pre>'-1 |text words can describe how bad this movie can explain writing only you have too see for yourself get grip how horrible movie really can not that recommend you that there are many clich xc3 xa9s mistakes and all other negative things you can imagine here that will just make you cry start with the technical first there are lot mistakes regarding the airplane won list them here but just mention the coloring the plane they didn even manage show airliner the colors fictional airline but instead used 747 painted the original boeing livery very bad the plot stupid and has been done many times before only much much better there are many ridiculous moments here that lost count really early also was the bad guys side all the time the movie because the good guys were stupid executive decision should without doubt you choice over this one even the turbulence movies are better fact every other movie the world better than this one\n'</pre>
 </div>
 </div>
 </div>
@@ -10326,7 +10326,7 @@ talk.religion.misc 5
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Тепер зчитаємо прогнози з файла й оцінимо точність (accuracy) та ROC AUC. Зауважте, що VW виводить оцінки ймовірності класу +1. Ці оцінки розподілені від -1 до 1, тому ми перетворюємо їх на бінарні відповіді (0 або 1), вважаючи, що додатні значення належать до класу 1.</p>
+<p>Тепер зчитаємо прогнози з файла й оцінимо точність (accuracy) та ROC AUC. Зауважте, що VW виводить не ймовірності, а значення лінійної функції (оцінки) для класу +1. Ці оцінки розподілені від -1 до 1, тому ми перетворюємо їх на бінарні відповіді (0 або 1), вважаючи, що додатні значення належать до класу 1.</p>
 </div>
 </div>
 </div>
@@ -10671,7 +10671,7 @@ AUC: 0.954
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Навчатимемо Vowpal Wabbit на навчальній частині набору даних (3,1 ГіБ) із такими аргументами:</p>
 <ul>
-<li>-oaa 10 – позначка багатокласової класифікації з 10 класами</li>
+<li>--oaa 10 – позначка багатокласової класифікації з 10 класами</li>
 <li>-d – шлях до даних</li>
 <li>-f – шлях до вихідного файла навченої моделі</li>
 <li>-b 28 – використаємо 28 біт для хешування, що дає простір ознак розміром $2^{28}$</li>
